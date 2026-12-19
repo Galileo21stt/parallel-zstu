@@ -584,12 +584,13 @@ body:has(.hero.handling) #bar:before{opacity:0}
 <link rel="stylesheet" href="space/bank-walk.css">
 <script src="space/foley.js"></script><script src="space/sound.js"></script>
 <script src="space/motion.js"></script>
-<script src="space/story.js?v=64"></script>
+<script src="space/story.js?v=65"></script>
 <link rel="stylesheet" href="space/gate-walk.css?v=50">
 <link rel="stylesheet" href="space/stadium.css?v=63">
 <link rel="stylesheet" href="space/keepsake.css?v=53">
 <script src="photos.js"></script>
 <link rel="stylesheet" href="space/roll.css">
+<link rel="stylesheet" href="space/presentation.css?v=65">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -1320,6 +1321,7 @@ const updateBar=()=>{
  const nearPlaza=plazaBox.top<=40&&plazaBox.bottom>84+$('plazaFilm').clientHeight*.29;
  $('bar').classList.toggle('dark',nearPlaza||nearBank||['dusk','pond','field','lap','tomorrow','lights','last'].includes(id)||(id==='start'&&hero.classList.contains('dark')));
  $('bar').classList.toggle('overYears',id==='circle'&&!nearPlaza);
+ $('bar').classList.toggle('nightYears',$('yearWalk').classList.contains('evening'));
  $('bar').classList.toggle('past',id!=='start');
 };
 let scrollFrame=0;
@@ -2527,6 +2529,6 @@ const ALBUM={
  close.onclick=()=>{clearInterval(task);panel.remove()}
 })();
 </script>
-<script src="space/year-walk.js?v=62"></script>
+<script src="space/year-walk.js?v=65"></script>
 <script src="space/gate-walk.js?v=62"></script>
 <script src="space/stadium-walk.js?v=63"></script><script src="space/keepsake.js?v=63"></script><script src="space/strip.js"></script><script src="space/roll.js"></script></body></html>

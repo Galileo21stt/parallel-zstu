@@ -44,7 +44,7 @@
     b.classList.toggle('at',i===index);
     if(i===index)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')
    });
-   road.classList.toggle('evening',night);road.classList.toggle('hasPrint',photo);
+   road.classList.toggle('evening',night);$('bar').classList.toggle('nightYears',night);road.classList.toggle('hasPrint',photo);
    $('yearHint').textContent=up?(u>=.88?'下滑去选窗，也可以回看合影':'继续下滑，跟着光往上走'):photo?(pinned?'轻点合影，或下滑跟着光上楼':'轻点合影，或下滑去选窗'):t>.866?'再往下，站进毕业照':
     (reduced?'点年份':'下滑走过五年')+(model?' · 左右拖动旋转模型':' · 也可以轻点年份');
    through.setAttribute('aria-valuetext',(2022+index)+' 年，'+labels[index]);

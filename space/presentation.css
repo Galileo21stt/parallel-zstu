@@ -1,0 +1,188 @@
+/* R65 · 保留原有章节和滚动行程。车票旋转后的边缘也要留在图栏里。 */
+#farewell .souvenir{max-width:100%;gap:0}
+#farewell .ticket{flex:none;margin-right:clamp(80px,9vw,156px)}
+#farewell .prose{min-width:0}
+#companions{gap:0;row-gap:8px}
+#companions button+button{margin-left:10px}
+@media(min-width:761px) and (max-width:975px){
+ #farewell h2 br{display:block}
+}
+@media(max-aspect-ratio:4/5),(max-width:760px){
+ #farewell .ticket{margin:0 0 46px}
+}
+@media(max-width:385px){
+ #companions button{padding:8px 12px}
+ #companions button+button{margin-left:6px}
+ #farewell .ticket small{letter-spacing:.07em}
+}
+
+/* 保持楼层、地点、操作区各自独立，兼容没有 flex gap 的播放器。 */
+#yearWalk .yearDate{gap:0;row-gap:6px}
+#yearWalk #dateFace{margin-right:clamp(14px,1.55vw,28px)}
+#yearWalk #when{white-space:nowrap}
+#yearWalk .routeButtons,#yearWalk .photoChoices{gap:0;row-gap:6px;flex-wrap:wrap}
+#yearWalk .routeButtons button+button,#yearWalk .photoChoices button+button{margin-left:clamp(14px,1.8vw,28px)}
+#yearWalk #joinPhoto{gap:0}
+#yearWalk #joinPhoto svg{margin-right:10px}
+#years{-webkit-mask-image:linear-gradient(transparent,#000 var(--edge,0%),#000 calc(100% - var(--edge,0%)),transparent)}
+@media(max-width:1100px){
+ #yearWalk .photoChoices #joinPhoto,#yearWalk .routeButtons .action{padding-left:15px;padding-right:15px}
+ #yearWalk .photoChoices button,#yearWalk .routeButtons button{font-size:14px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #yearWalk.following .yearDate{min-height:40px}
+ #yearWalk.following #dateFace{font-size:36px}
+ #yearWalk #when{font-size:13px}
+}
+@media(max-width:760px){
+ #yearWalk .photoChoices #joinPhoto,#yearWalk .routeButtons .action{padding-left:12px;padding-right:12px}
+ #yearWalk #joinPhoto svg{margin-right:6px}
+ #yearWalk #ticks button{font-size:13px}
+}
+@media(max-width:620px) and (orientation:landscape){
+ #yearWalk .photoChoices button,#yearWalk .routeButtons button{font-size:13px}
+ #yearWalk .photoChoices #joinPhoto svg{display:none}
+ #yearWalk .routeButtons button+button,#yearWalk .photoChoices button+button{margin-left:10px}
+}
+
+/* 用同一套文字箭头，避免移动设备将斜箭头显示成彩色图标。 */
+#flowAction:after{content:"\2197\FE0E"}
+#flowRow button,#field .fieldRow button,#yearWalk .routeButtons button,#yearWalk .photoChoices button{white-space:nowrap}
+#bar.overYears.nightYears{color:#fff2db;--red:#ffba81}
+#bar.overYears.nightYears:before{background:linear-gradient(#0b1520 35%,transparent)}
+#photo .prose,#rename .prose,#circle .prose,.silkPiece,.photoWrap{min-width:0}
+#field .fieldRow{flex-wrap:wrap;row-gap:0}
+@media(max-aspect-ratio:4/5){
+ #dusk.pairVisit .nightText{max-width:100%}
+}
+@media(max-width:360px){
+ #flowAction{padding-left:12px;padding-right:12px}
+ #flowRow button{font-size:13px}
+ #yearWalk .yearDate #when{font-size:13px;letter-spacing:.04em}
+ #yearWalk #dateFace{font-size:clamp(39px,14vw,49px)}
+ #field .fieldRow{column-gap:10px}
+ #field .fieldRow .action{padding-left:12px;padding-right:12px}
+}
+/* 旧浏览器的弹性布局不会应用 gap。以明确的边距还原分栏和按钮间距。 */
+@supports not (aspect-ratio:1 / 1){
+ .loc,.playbar,#flowPlace,#flowRow,#flowRow button,.gateOptions,#plaza figcaption,
+ #pond .poolPaths,#last .endActions,.printNav,.gradRow,.tabRow,.placeTabs,.fileActions,#choices{gap:0}
+ .loc>span:first-child{margin-right:.75em}
+ .loc>b{margin:0 .65em}
+ .playbar>#playing,.playbar>#shot,.playbar>.seeker{margin-right:14px}
+ .scrollCue i,#lvStart svg,#flowPlace:before,#flip svg:first-child,#feed svg,#last .action svg:first-child{margin-right:10px}
+ #flowRow #flowNext,.gateOptions>*+*,#pond .poolPaths>*+*,#last .endActions>*+*,.gradRow>*+*,.tabRow>*+*,.placeTabs>*+*,.fileActions>*+*{margin-left:18px}
+ #flowRow button:after,#gateNext span,.turn:after,#lapNext b,#plaza figcaption>*+*,#choices>*+*{margin-left:9px}
+ .printNav>*+*{margin-left:13px}
+ #photo .photoWrap{margin-right:5vw}
+ #rename .silkPiece{margin-left:5vw}
+ #circle .circleIntro .prose+.prose{margin-left:9vw}
+ #print .back{font:clamp(14px,2vw,27px)/1.55 var(--ser)}
+ #print .postal,#print .sign{font-size:clamp(11px,1.48vw,18px)}
+ #print .alumni{margin-top:3%}
+ #promise{font:clamp(13px,1.73vw,22px)/1.5 var(--ser)}
+ #promise input{height:clamp(34px,4.5vw,58px);font-size:clamp(16px,2vw,25px)}
+ #promise .line svg{margin-right:8px}
+ @media(max-width:760px),(max-aspect-ratio:4/5){
+  #photo .photoWrap{margin:0 0 18px}
+  #rename .silkPiece,#circle .circleIntro .prose+.prose{margin:26px 0 0}
+  .playbar>#playing,.playbar>#shot,.playbar>.seeker{margin-right:9px}
+  .printNav>*+*,#last .endActions>*+*,#pond .poolPaths>*+*{margin-left:8px}
+  #print .back{font-size:clamp(13px,4vw,22px)}
+  #print .postal,#print .sign{font-size:clamp(10px,2.95vw,17px)}
+  #promise{font-size:clamp(12px,3.5vw,19px)}
+ }
+}
+/* 为 WebKit 保留场景的上下渐隐，避免模型边缘硬切到正文。 */
+@supports not (mask-composite:intersect){
+ #field:not(.photoMode) .fieldFrame{-webkit-mask-image:linear-gradient(transparent,#000 21%,#000 79%,transparent)}
+}
+
+/* 无粘性滚动支持时，改为同一行的正常文档流。 */
+html:not(.bankWalk) #pond .poolPaths{align-items:center;flex-wrap:wrap;row-gap:9px}
+html:not(.bankWalk) #pond .poolPaths #feed{position:relative;inset:auto;transform:none;margin:0;min-height:44px;white-space:nowrap;padding:0 14px;font-size:14px}
+html:not(.bankWalk) #pond .poolPaths #feed:after{animation:none;box-shadow:none}
+html:not(.bankWalk) #pond .poolPaths #toPlaza{min-height:44px;background:#fff2d8;color:#342a24;text-shadow:none}
+html:not(.bankWalk) #pond .afterFish{bottom:9%}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ html:not(.bankWalk) #pond .afterFish{width:96%;bottom:var(--tail,10%);top:auto}
+ html:not(.bankWalk) #pond .poolPaths #feed,html:not(.bankWalk) #pond .poolPaths #toPlaza{font-size:13px;padding:0 11px}
+}
+/* 让旧引擎也能为相纸预留完整高度，不能让照片叠到换片栏。 */
+@supports not (aspect-ratio:1 / 1){
+ #last #paperSlot,#last .imprint{height:min(29.052vw,47.613vh,476.13px)}
+ #last #paperSlot .imprint img{height:76.45%}
+ #last .imprintLabel{bottom:0}
+ #last .imprintTitle{font-size:clamp(14px,1.84vw,24px)}
+ @media(max-width:960px),(max-aspect-ratio:1/1){
+  #last #paperSlot,#last .imprint{height:min(61.332vw,31.473vh,347px)}
+  #last .imprintTitle{font-size:clamp(13px,3.9vw,20px)}
+  #last .imprintLocation{font-size:12px}
+  #last .finalWords .endActions .smallAction svg{margin-right:7px}
+ }
+ @media(max-height:560px){
+  #last #paperSlot,#last .imprint{height:min(60.525vw,46.806vh)}
+ }
+ #pond.handFed #asideText,#pond #asideText:not(:empty){display:inline-block;border-radius:3px;padding:7px 15px;background:rgba(4,25,32,.75);max-width:96%}
+ #last .smallAction svg,#last .action svg{margin-right:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #roll[open]{animation:rollIn65 .36s cubic-bezier(.24,.66,.42,1) both}
+ #roll[open]::backdrop{animation:dim65 .32s ease both}
+ @keyframes rollIn65{from{opacity:0}to{opacity:1}}
+ @keyframes dim65{from{opacity:0}to{opacity:1}}
+}
+/* 窄票面留足一行，避免“单程”被拆开。 */
+@media(max-width:1190px){
+ #farewell .ticket small{white-space:nowrap;font-size:12px;letter-spacing:.06em}
+}
+@supports not (aspect-ratio:1 / 1){
+ #dusk.pairVisit .nightActions #sitTogether:not([hidden])+#switch{margin-left:16px}
+ #dusk.pairVisit #switch svg{margin-right:6px}
+}
+/* 手机横放后，在同一屏里看清当前场景与可选的操作。 */
+@media(min-width:640px) and (orientation:landscape) and (max-height:520px){
+ #bar{padding-top:calc(5px + env(safe-area-inset-top));padding-bottom:5px}
+ #gate .gateStage{min-height:320px}
+ #gate .gateHeading{top:48px}
+ #gate .gateFoot{bottom:2%;gap:2px}
+ #gate .gateView{top:18%;bottom:13%}
+ #gate #gateTitle{font-size:22px}
+ #gate #windWords,#gate #gateHint{font-size:13px}
+ #field .fieldStage{
+   min-height:320px;height:100vh;height:100svh;padding:54px 0 8px 4vw;
+   display:grid;grid-template-columns:41vw 1fr;align-content:center;row-gap:6px;text-align:left
+ }
+ #field .fieldIntro,#field .fieldControls{position:relative;top:auto;bottom:auto;left:auto;width:100%;padding:0;transform:none}
+ #field .fieldIntro .loc,#field .fieldDetail,#field .fieldRow{justify-content:flex-start}
+ #field .fieldFrame{left:46%;right:0;top:52%;height:82%}
+ #field #fieldTitle{font-size:clamp(22px,6.2vh,32px);margin:.15em 0}
+ #field #fieldWords{font-size:14px;line-height:1.55;min-height:3.1em}
+ #field .fieldRail,#field .fieldRow{margin-top:0}
+ #field .fieldRow button,#field .fieldDetail{font-size:13px}
+ #field .fieldRow .action{padding:0 12px}
+ #field #lastLine{justify-content:flex-start;font-size:min(3.4vw,6vh)}
+}
+@media(min-width:761px) and (orientation:landscape) and (max-height:520px){
+ #farewell{padding:56px 5vw 48px}
+ #farewell .turn{bottom:4px;font-size:13px}
+ #farewell .ticket{padding:16px 23px;transform:rotate(-7deg)}
+ #farewell .ticket i{font-size:36px;margin:.15em auto;line-height:1.5}
+ #farewell .ticket .barcode{height:23px;margin:14px 0 3px}
+ #farewell .prose{font-size:15px;line-height:1.6}
+ #farewell .prose h2{font-size:30px;margin:.24em 0}
+ #farewell .prose h2 br{display:none}
+ #farewell #companions{margin:12px 0}
+ #last.printed{grid-template-columns:1fr 1fr;gap:4%;padding:54px 6% 62px;text-align:left}
+ #last.printed #endAlbum{grid-area:1/2}
+ #last.printed .loc,#last.printed .endActions{justify-content:flex-start}
+ #last.printed footer{bottom:6px}
+ #last.printed h2{font-size:26px}
+ #last.printed #albumWords{font-size:15px;line-height:1.55}
+}
+/* 在三维首屏进入滚动轨道时保留底图，避免第一帧短暂露出海报。 */
+#start.coverModel.guiding:not(.handling) .film{visibility:hidden}
+#start.coverModel.guiding:not(.handling):not(.scrollModel) #cine{opacity:1;z-index:-3}
+@media(prefers-reduced-motion:no-preference){
+ #bar.past:before{transition:opacity .22s ease,background-color .2s}
+}
