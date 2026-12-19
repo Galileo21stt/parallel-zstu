@@ -202,3 +202,8 @@ html:not(.bankWalk) #pond .afterFish{bottom:9%}
   #dusk.pairVisit.pairLit #lvVisit{margin-left:0;margin-right:8px}
  }
 }
+/* 笔记本和平板横屏的章节标题尽量排成一行，长句在两行间均分。 */
+#fieldTitle{ text-wrap:balance }
+@media(min-width:1051px) and (min-aspect-ratio:1201/1000) and (min-height:521px){
+ #fieldTitle{font-size:min(3.42vw,6.1svh,65px)}
+}
