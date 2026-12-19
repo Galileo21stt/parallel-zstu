@@ -186,3 +186,19 @@ html:not(.bankWalk) #pond .afterFish{bottom:9%}
 @media(prefers-reduced-motion:no-preference){
  #bar.past:before{transition:opacity .22s ease,background-color .2s}
 }
+/* 不支持弹性盒间距的浏览器也要分开次要操作。 */
+@supports not (aspect-ratio:1 / 1){
+ #pond .poolPaths #another:not([hidden]){margin-left:16px}
+ #pond .poolPaths #toPlaza svg{margin-left:7px}
+ #dusk.pairVisit:not(.pairWaiting) #lvVisit,#dusk.pairVisit:not(.pairWaiting) #write{margin-left:18px}
+ #dusk.pairVisit.pairLit #lvVisit{margin-left:0;margin-right:18px}
+ #dusk.pairVisit.pairWaiting #write:not([hidden]){margin-left:16px}
+ @media(max-width:760px){
+  #dusk.pairVisit:not(.pairWaiting) #lvVisit,#dusk.pairVisit:not(.pairWaiting) #write{margin-left:13px}
+  #dusk.pairVisit.pairLit #lvVisit{margin-left:0;margin-right:13px}
+ }
+ @media(max-width:375px){
+  #dusk.pairVisit:not(.pairWaiting) #lvVisit,#dusk.pairVisit:not(.pairWaiting) #write{margin-left:8px}
+  #dusk.pairVisit.pairLit #lvVisit{margin-left:0;margin-right:8px}
+ }
+}

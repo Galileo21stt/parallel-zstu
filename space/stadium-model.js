@@ -133,10 +133,10 @@ globalThis.makeStadium=function(canvas,overlay,windows,chosen){
   const endW=max(6.8,4.4*a),endD=8.6;
   cam.fov=360/PI*Math.atan(mix(width/dist,endW/endD,close)/(2*a));
   cam.position.set(dist*cos(tilt)*sin(yaw),y+dist*sin(tilt),z+dist*cos(tilt)*cos(yaw));
-  // Descend inside the bowl along a logarithmic dolly. The path is
-  // entirely over the track before the camera is below the roofline.
+  // Keep a high angle until we are past the floodlight and railing.
+  // The camera eases into the same low position at the finish line.
   if(close>0){
-   const d=dist*Math.pow(endD/dist,close),az=mix(yaw,1.025,close),el=mix(tilt,.073,close);
+   const d=dist*Math.pow(endD/dist,close),az=mix(yaw,1.025,close),el=mix(tilt,.073,close*close*close);
    const follow=1-(1-close)*d/dist;
    const focus=[42*follow,mix(y,1.06,follow),mix(z,41,follow)];
    cam.position.set(focus[0]+d*cos(el)*sin(az),focus[1]+d*sin(el),focus[2]+d*cos(el)*cos(az));
@@ -151,7 +151,7 @@ globalThis.makeStadium=function(canvas,overlay,windows,chosen){
   // Sink the skyline into haze before the model separates from its ground.
   shell.back.position.y=-38*ease((t-2.24)/.56);
   shell.back.visible=t<2.8;
-  if(t>2.25){scene.fog.far-=44*sin(PI*ease((t-2.25)/.75))}
+  if(t>2.25)scene.fog.far=max(scene.fog.near+12,scene.fog.far-44*sin(PI*ease((t-2.25)/.75)));
   scene.fog.near=mix(scene.fog.near,56,close);
   scene.fog.far=mix(scene.fog.far,218,close);
   K.light(blue,.76*(1-up));const show=life.update(t,walk);

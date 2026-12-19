@@ -590,7 +590,7 @@ body:has(.hero.handling) #bar:before{opacity:0}
 <link rel="stylesheet" href="space/keepsake.css?v=53">
 <script src="photos.js"></script>
 <link rel="stylesheet" href="space/roll.css">
-<link rel="stylesheet" href="space/presentation.css?v=65">
+<link rel="stylesheet" href="space/presentation.css?v=65b">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -2313,7 +2313,7 @@ const ALBUM={
  const scripts=new Map();
  function loadPart(k){
   if(!scripts.has(k))scripts.set(k,new Promise((yes,no)=>{
-   const s=document.createElement('script');s.src='space/'+k+'.js'+(k==='director'?'?v=64':['section','worktable'].includes(k)?'?v=54':k.startsWith('stadium-')?'?v=63':(k==='gate-model'||k==='gate-lettering')?'?v=50':k==='years-model'||k==='sixth-room'?'?v=49':'');
+   const s=document.createElement('script');s.src='space/'+k+'.js'+(k==='director'?'?v=64':['section','worktable'].includes(k)?'?v=54':k==='stadium-model'?'?v=65b':k.startsWith('stadium-')?'?v=63':(k==='gate-model'||k==='gate-lettering')?'?v=50':k==='years-model'||k==='sixth-room'?'?v=49':'');
    s.onload=yes;s.onerror=()=>{scripts.delete(k);s.remove();no(new Error(k))};document.head.append(s)
   }));
   return scripts.get(k)
