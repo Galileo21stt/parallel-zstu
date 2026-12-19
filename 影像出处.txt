@@ -1,0 +1,46 @@
+《平行浙理 · 我们曾在这里》  /  模型画册与故事出处
+
+画面由本作品的三维场景与夜景插画生成。人物为虚构模型。仅将公开报道、校友回忆和图片作为参考，未收录所列校方原图。
+日期对应材料或事件，不代表画面的拍摄日期。下列网页由读者主动打开，需联网。
+
+night  /  图书馆夜景　｜　2024.03 发布　｜　校友网
+https://alumni.zstu.edu.cn/info/1099/2152.htm
+
+library  /  从林荫大道望向图书馆　｜　校园风貌　｜　校友网
+https://alumni.zstu.edu.cn/info/1099/2150.htm
+
+room  /  长桌旁的第一排椅子　｜　2013.12 报道　｜　校园基建报道
+https://news.zstu.edu.cn/info/1033/21237.htm
+
+party  /  圆形广场上的校庆　｜　2022.10.28 活动 · 10.29 报道　｜　学校新闻网
+https://news.zstu.edu.cn/info/1033/45108.htm
+
+cake  /  一起切开生日蛋糕　｜　2022.10.28 活动 · 10.29 报道　｜　学校新闻网
+https://news.zstu.edu.cn/info/1033/45108.htm
+
+group  /  背对镜头的合影　｜　2025.08　｜　校友网
+https://alumni.zstu.edu.cn/info/1093/3366.htm
+
+old  /  揭开新校名的红绸　｜　2004.05.20 更名活动 · 照片未注明校区和拍摄日　｜　《浙理校友》第 35 期 · 第 14 页
+https://alumni.zstu.edu.cn/xiaoyou35qi.pdf#page=14
+
+gate  /  石墙上的六个字　｜　2024.03.11 发布　｜　校友网
+https://alumni.zstu.edu.cn/info/1099/2158.htm
+
+campus  /  从南面看校园　｜　2024.03 发布　｜　校友网
+https://alumni.zstu.edu.cn/info/1099/2160.htm
+
+stadium  /  球场外的晚霞　｜　2025.10.29 发布　｜　校友网
+https://alumni.zstu.edu.cn/info/1099/2147.htm
+
+training  /  亚运训练场改造现场　｜　2022.04 报道　｜　公共事务管理处
+https://news.zstu.edu.cn/info/1033/43844.htm
+
+sports  /  运动会开幕　｜　2024.10.24　｜　学校新闻网
+https://news.zstu.edu.cn/info/1033/49698.htm
+
+welcome  /  跑道里的露天礼堂　｜　2025.09.15　｜　学校新闻网
+https://news.zstu.edu.cn/info/1033/51013.htm
+
+文一校区旧照的初读及参考资料见 space/SOURCES.md。
+地图数据 © OpenStreetMap contributors，使用说明与开源许可见「请先读我.txt」。

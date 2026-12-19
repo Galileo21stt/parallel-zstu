@@ -1,0 +1,61 @@
+#pairFlight{position:fixed;inset:0;z-index:50;overflow:hidden;pointer-events:none}
+#pairFlight>*{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#pairFlight>div{background:radial-gradient(ellipse at 50% 45%,#465350,#1b3038 48%,#0c1c26 92%)}
+#pairFlight .pairPaper{inset:auto;box-shadow:2px 16px 44px #0a131991;will-change:transform,opacity}
+#pairFlight svg{stroke:none}
+#graduation #gradNight{border:0;background:#fff4db;color:#35281f;border-radius:36px;min-height:50px;padding:0 21px;gap:7px;font-size:16px}
+#graduation #gradSave{background:none;min-height:44px;padding:0;color:#ffebbc;border-radius:0;border-bottom:1px solid #ffebbc80;font-size:15px}
+#graduation #gradAgain{color:#efe3ce}
+#gradResult .gradRow{gap:clamp(14px,5.4vw,38px)}
+@media(max-width:365px){
+ #graduation #gradNight{font-size:15px;padding:0 13px}
+ #gradResult .gradRow{gap:13px}
+}
+#pairMark{pointer-events:none;display:none}
+.pairWaiting #pairMark{display:block}
+.pairWaiting #windowCue,.pairWaiting #write,#magnify.pairWaiting #zoomCue{display:none}
+.pane.pairHint .glass{stroke:#fff3b6;stroke-width:1.2;stroke-opacity:1;fill:#fbb14e;fill-opacity:.63}
+.pane.pairHint .flare{opacity:.45}
+#pairMark path{fill:none;stroke:#ffdf98;stroke-width:1.35;filter:drop-shadow(0 0 2px #995b27)}
+@media(prefers-reduced-motion:no-preference){
+ .pane.pairHint .flare{animation:pairWarm 2.55s ease-in-out 3}
+ @keyframes pairWarm{0%,100%{opacity:.43}50%{opacity:.86}}
+ .pairWaiting #pairMark path{animation:pairTrace 1.05s .92s both}
+ @keyframes pairTrace{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+}
+#dusk.pairVisit .nightActions{gap:clamp(15px,1.6vw,31px);margin-top:1.35em;align-items:center}
+#dusk.pairVisit .smallAction{margin:0;min-height:46px}
+#dusk.pairLit #lvVisit{color:#34291e;background:#fff4d9;border:0;border-radius:30px;min-height:50px;padding:0 21px;order:-1}
+#dusk.pairLit #write{background:transparent;color:#fff4d9;letter-spacing:.04em;padding:0;border-radius:0;border-bottom:1px solid #ffffff66;min-height:44px}
+#dusk.pairVisit #nightTitle{font-size:clamp(34px,3.6vw,78px)}
+#dusk.pairVisit .nightText{min-width:0}
+@media(min-width:761px){
+ #dusk.pairVisit .nightText{max-width:49%}
+}
+@media(max-width:760px){
+ #dusk.pairVisit{min-height:max(100svh,650px);padding:clamp(298px,48svh,590px) 7vw calc(88px + env(safe-area-inset-bottom))}
+ #dusk.pairVisit .nightFrame{width:clamp(137vw,97svh,220vw);top:0}
+ #dusk.pairVisit .nightText{position:relative}
+ #dusk.pairVisit .nightText:before{content:'';position:absolute;inset:-52px -8vw -155px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,#0b1520e0 23%,#0b1520 68%)}
+ #dusk.pairVisit #nightTitle{font-size:clamp(28px,8.6vw,46px);line-height:1.28}
+ #dusk.pairVisit #nightMessage{font-size:clamp(15px,4.1vw,19px);line-height:1.7;min-height:3.4em}
+ #dusk.pairVisit .nightActions{margin-top:14px;column-gap:18px;row-gap:5px}
+ #dusk.pairVisit .nightActions button{font-size:14px}
+ #dusk.pairVisit .nightActions .action{padding-inline:17px}
+ #dusk.pairVisit:not(.pairWaiting) .nightActions{column-gap:15px}
+ #dusk.pairVisit:not(.pairWaiting) #write svg{display:none}
+ #dusk.pairVisit:not(.pairWaiting) .nightActions button{font-size:13px;letter-spacing:0;gap:5px}
+ #dusk.pairVisit:not(.pairWaiting) #lvVisit,#dusk.pairVisit:not(.pairLit) .nightActions .action{padding-inline:12px}
+}
+@media(max-width:375px){
+ #dusk.pairVisit:not(.pairWaiting) .nightActions{column-gap:10px}
+ #dusk.pairVisit:not(.pairWaiting) #switch svg{display:none}
+}
+@media(max-width:360px){
+ #dusk.pairVisit:not(.pairWaiting) .nightActions{column-gap:9px}
+ #dusk.pairVisit:not(.pairWaiting) #lvVisit{padding-inline:9px}
+ #dusk.pairVisit:not(.pairWaiting) #write{padding-inline:0}
+}
+@media(max-width:375px){
+ #dusk.pairVisit .nightActions #switch.smallAction{padding-inline:0}
+}

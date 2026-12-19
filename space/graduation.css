@@ -1,0 +1,78 @@
+#joinPhoto{display:flex;width:fit-content;margin:24px auto 0;background:#28322f;color:#fff7e3;min-height:52px;font-size:16px;position:relative;transition:background .55s,box-shadow .55s}
+#joinPhoto.arrivedAtPhoto{background:#a53625;box-shadow:0 5px 19px #94291230}
+#joinPhoto:active,#graduation .action:active{transform:scale(.97)}
+@media(prefers-reduced-motion:no-preference){
+ #joinPhoto.arrivedAtPhoto:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;border:1px solid #a53625;opacity:0;animation:gradInvite 1.55s ease-out 2}
+ @keyframes gradInvite{from{opacity:.66}to{transform:scale(1.13,1.39);opacity:0}}
+}
+#graduation{
+ position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;
+ overflow:auto;padding:0;color:#fff4dd;animation:none;
+ background:radial-gradient(ellipse at 50% 45%,#465350 0%,#1b3038 48%,#0c1c26 92%);
+ --width:min(94vw,80svh,870px)
+}
+#graduation::backdrop{background:#0c1c26;backdrop-filter:none}
+#graduation .close{top:calc(12px + env(safe-area-inset-top));right:clamp(12px,3vw,36px);border-color:#fff7;min-width:44px;min-height:44px}
+.gradBox{
+ min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ padding:calc(22px + env(safe-area-inset-top)) 0 calc(20px + env(safe-area-inset-bottom));
+ gap:clamp(12px,2.5svh,32px)
+}
+.gradBox header{display:block;position:static;padding:0;z-index:auto;color:inherit}
+.gradBox header:before{content:none}
+.gradBox small{color:#f6cb91;font:13px/1.6 Body,sans-serif;letter-spacing:.15em}
+#gradTitle{color:inherit;font:400 clamp(26px,4.1svh,48px)/1.4 var(--ser);margin:8px 0 0}
+#gradFrame{position:relative;width:var(--width);box-shadow:0 14px 64px #04182370;isolation:isolate}
+#gradFrame:focus-within{outline:2px solid #fff7df;outline-offset:4px}
+#gradView{width:100%;height:auto}
+#gradPosition{
+ -webkit-appearance:none;appearance:none;cursor:crosshair;position:absolute;inset:0;width:100%;height:100%;
+ margin:0;opacity:0;touch-action:pan-y;z-index:2
+}
+#gradFrame svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:#fffdeb;stroke-width:5;stroke-linecap:square}
+#gradFrame i{
+ pointer-events:none;position:absolute;bottom:43%;left:var(--center);transform:translateX(-50%);
+ background:#9d301fde;padding:5px 11px;color:white;white-space:nowrap;font:14px/1.4 Body,sans-serif;
+ border-radius:4px;box-shadow:0 3px 9px #5325103b
+}
+#gradFrame i:after{content:"";position:absolute;bottom:-6px;left:calc(50% - 6px);border:6px solid transparent;border-top-color:#9d301fde;border-bottom:0}
+#gradControls,#gradResult{display:flex;align-items:center;flex-direction:column;gap:clamp(9px,1.6svh,22px);width:100%}
+#gradControls label{font:17px/1.6 var(--ser);white-space:nowrap}
+#gradName{font:16px/1.6 Body,sans-serif;color:#ffdfa8;border-bottom:1px solid #ffe1ac99;width:7em;text-align:center;min-height:36px}
+#gradName::placeholder{color:#ffdfacd4;font-size:14px}
+.gradRow{display:flex;align-items:center;justify-content:center;gap:clamp(9px,3.7vw,25px)}
+#graduation .action{min-height:52px;background:#fff4db;color:#35281f;font-size:16px}
+#graduation .round{border-color:#fff7;width:46px;height:46px}
+#gradHint,#gradResult p{color:#ebdfce;font:14px/1.6 Body,sans-serif;letter-spacing:.03em}
+#gradPrint{height:auto;width:min(90vw,68svh,760px);aspect-ratio:1280/1140;transform:rotate(-1.3deg);box-shadow:2px 16px 44px #0a131991;background:#fffaf0;-webkit-touch-callout:default;user-select:auto}
+#gradAgain,#gradNight{min-height:44px;font:15px Body,sans-serif;color:#fff4db}
+#gradNight{gap:3px;border-bottom:1px solid #fff5}
+#gradCaption,#gradCount{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
+#graduation[data-taken=true] :is(#gradControls,#gradFrame),
+#graduation[data-taken=false] :is(#gradPrint,#gradResult){display:none}
+@media(max-height:680px){
+ #graduation{--width:min(94vw,75svh)}
+ .gradBox{gap:12px}
+ #gradTitle{font-size:25px;margin-top:4px}
+ #gradControls,#gradResult{gap:9px}
+ #gradPrint{width:min(89vw,65svh)}
+}
+@media(max-height:490px) and (orientation:landscape){
+ .gradBox{display:grid;grid-template-columns:46vw 44vw;grid-template-rows:1fr 1.6fr;gap:0 3vw;padding:12px 0;justify-items:center}
+ .gradBox header{align-self:end;margin-bottom:12px}
+ #gradFrame,#gradPrint{width:min(45vw,100svh);grid-area:1/1/3/2}
+ #gradControls,#gradResult{align-self:start}
+ #gradTitle{font-size:22px}
+ .gradRow{gap:12px}
+ #graduation .action{min-height:46px;padding:0 16px;font-size:15px}
+ #gradHint,#gradResult p{font-size:13px}
+}
+#graduation[aria-busy] #gradFrame :is(i,svg){opacity:0}
+#gradFrame :is(i,svg){transition:opacity .14s}
+#graduation[aria-busy] #gradSnap{opacity:.7}
+@media(prefers-reduced-motion:no-preference){
+ #graduation[open]{animation:gradRoom .42s ease both}
+ #graduation[open]::backdrop{animation:gradRoom .42s ease both}
+ @keyframes gradRoom{from{opacity:0}to{opacity:1}}
+}
+@media(max-width:357px){#dusk #nightTitle{font-size:8.9vw}}

@@ -1,0 +1,53 @@
+/* The print shares its proportions with the exported 980 x 650 crop. */
+#last.printed{
+ display:grid;grid-template-columns:1fr 1fr;gap:5vw;
+ padding:clamp(80px,11svh,170px) 9vw;align-content:center;
+ background:linear-gradient(#0b1b20,transparent 62%),radial-gradient(ellipse at 73% 138%,#ce8d65,#294357 39%,#102333 72%)
+}
+#endAlbum{grid-area:1 / 2;justify-self:center;width:min(36vw,59svh,590px)}
+#paperSlot,.imprint{position:relative;width:100%;aspect-ratio:1/.807}
+.imprint{
+ --matte:1;display:block;transform:rotate(3deg);isolation:isolate;container-type:inline-size;
+ color:#292621;letter-spacing:normal;outline-offset:7px
+}
+.imprint:before{content:"";position:absolute;inset:0;opacity:var(--matte);z-index:-1;
+ background:linear-gradient(120deg,#fffdf5,#efe9da);box-shadow:0 24px 42px #020b1666,0 2px 6px #020b1636}
+.imprint img{position:absolute;top:4.34%;left:3.5%;width:93%;aspect-ratio:98/65}
+.imprintLabel{position:absolute;left:5%;right:5%;bottom:0;height:19.2%;display:flex;align-items:center;
+ justify-content:space-between;opacity:var(--matte);white-space:nowrap}
+.imprintTitle{font:20px var(--ser);font-size:5.2cqw;letter-spacing:.055em}
+.imprintLocation{font-size:13px;font-size:3.3cqw;color:#864632;letter-spacing:.12em}
+.imprintLocation:before{content:"";display:inline-block;background:#ab4029;width:.42em;height:.42em;transform:rotate(45deg);margin:0 .65em .12em 0}
+.imprint.inFlight{position:fixed;top:0;left:0;pointer-events:none;z-index:6;will-change:transform,opacity}
+#field .fieldStage{opacity:var(--depart,1)}
+#last.developing #paperFace{opacity:var(--printReady,0)}
+#last.developing .finalWords,#last.developing .printNav,#last.developing footer{opacity:var(--arrive)}
+.printNav{margin-top:clamp(18px,4svh,46px);display:flex;align-items:center;justify-content:center;gap:15px;color:#fff3dd}
+.printNav span{white-space:nowrap;font:14px/1.2 Body,sans-serif;letter-spacing:.08em}
+.printNav button{height:44px;width:48px;border:1px solid #ffedcd63;border-radius:50%}
+.printNav button:hover,.printNav button:focus-visible{color:var(--red);border-color:currentColor}
+#paperCount{font-variant-numeric:tabular-nums;min-width:62px;text-align:center;color:#ffd3b2}
+#paperStatus{position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
+#last .finalWords{min-width:0}
+#last .endActions{row-gap:5px}
+#last .loc{color:#ffd6b4}
+#last .smallAction{min-height:44px}
+@media(max-width:960px),(max-aspect-ratio:1/1){
+ #last.printed{grid-template-columns:1fr;gap:clamp(14px,3svh,36px);padding:calc(76px + env(safe-area-inset-top)) 6vw calc(72px + env(safe-area-inset-bottom));text-align:center}
+ #endAlbum{grid-area:1/1;width:min(76vw,39svh,430px)}
+ #last.printed h2{font-size:clamp(27px,min(8.1vw,4.2svh),52px);margin:.26em 0}
+ #last.printed .byline{display:none}
+ #last.printed .loc,#last.printed .endActions{justify-content:center}
+ #last.printed .endActions{margin-top:clamp(13px,2.35svh,28px)}
+ #last.printed .loc{font-size:12px}
+ #last.printed p:not(.loc,.byline){line-height:1.75}
+ .printNav{margin:14px -12px 0;gap:clamp(2px,2vw,10px)}
+ .printNav button{border-color:transparent;flex:0 0 44px}
+ .imprintLocation{font-size:max(12px,3.3cqw)}
+}
+@media(max-width:380px){#last.printed .action{padding:0 13px;gap:6px}#last.printed .endActions{gap:10px}}
+@media(max-width:380px),(max-height:650px) and (max-width:960px){
+ .printNav{width:min(85vw,286px);margin:10px auto 0;position:relative;left:50%;transform:translateX(-50%)}
+ #last.printed .smallAction{font-size:13px}
+}
+@media(max-height:560px){#endAlbum{width:min(75vw,58svh)}}

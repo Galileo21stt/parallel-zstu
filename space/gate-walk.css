@@ -1,0 +1,69 @@
+/* South gate. Only the chapter itself is pinned. No scroll interception. */
+#gate{overflow:visible;overflow-anchor:none;background:var(--paper)}
+#gate.throughWind:after{content:"";display:block;height:122svh}
+#gate.throughWind .gateStage{position:sticky;top:0}
+.gateStage{
+ position:relative;height:100vh;height:100svh;min-height:490px;isolation:isolate;
+ overflow:hidden;background:linear-gradient(#f6f2e8 5%,#e9e7dc 45%,var(--paper) 96%);
+ --inkFade:#635646;--entry:0;text-align:center
+}
+.gateStage:after{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--entry);
+ background:linear-gradient(#0b1520,#253443dc 15%,#a58c6488 37%,transparent 73%)
+}
+.gateView{position:absolute;inset:18% 0 10%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+ mask-image:linear-gradient(transparent,rgba(0,0,0,.21) 13%,#000 26%,#000 74%,transparent 97%);
+ -webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.21) 13%,#000 26%,#000 74%,transparent 97%)}
+.gateView>*{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gateView .gatePhoto{object-fit:contain;object-position:center;filter:none;background:#eae7dd}
+#gateModel{opacity:0;transition:opacity .36s}
+.gateReady:not(.gateReal) #gateModel{opacity:1}
+#gateModel:focus-visible{outline:2px solid var(--red);outline-offset:-5px}
+.gateView:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(164deg,#fff4ce88,transparent 38%,#9fc8da0a 80%)}
+#gate.gateReal .gateView:after{display:none}
+.gateView #sandstorm{pointer-events:auto;z-index:1;touch-action:pan-y pinch-zoom;cursor:ew-resize}
+#gate.cleared #sandstorm{cursor:grab}
+#gate.cleared #sandstorm:active{cursor:grabbing}
+#gate.gateReal #sandstorm{cursor:pointer}
+.gateHeading,.gateFoot{position:absolute;left:0;width:100%;pointer-events:none}
+.gateHeading{top:max(79px,11%);padding:0 12px}
+.gateHeading .loc{color:var(--red);justify-content:center;font-size:clamp(12px,1vw,16px)}
+#gateTitle{font:400 min(9.4vw,6.3svh,78px)/1.21 var(--ser);margin:.19em auto .25em;letter-spacing:.012em;padding-left:.8em}
+#gateTitle span{color:var(--red)}
+#windWords{font:clamp(16px,min(4.6vw,2.35svh),28px)/1.55 var(--ser);letter-spacing:.04em;color:#433829}
+.gateFoot{bottom:max(5.5%,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:clamp(9px,1.6svh,21px)}
+.gateFoot button,.gateFoot a{pointer-events:auto;min-height:44px}
+#gateHint{font:clamp(14px,1.14vw,19px)/1.5 Body,sans-serif;letter-spacing:.06em}
+.gateOptions{display:flex;align-items:center;gap:22px;font-size:14px}
+.gateOptions [hidden]{display:none}
+#gateLabel{font:12px/1.4 Body,sans-serif;letter-spacing:.08em;color:var(--inkFade)}
+.gateOptions button:not(.action){gap:6px}
+#gateAgain{border:1px solid #86776399;border-radius:50%;width:44px}
+#gateNext{min-height:46px;padding:0 20px}
+@media(min-aspect-ratio:6/5){
+ .gateHeading{top:max(73px,9.3%)}
+ #gateTitle{font-size:clamp(31px,5.4svh,70px)}
+ .gateFoot{bottom:4%}
+}
+@media(max-width:640px){
+ .gateHeading{top:max(83px,13.5%)}
+ .gateOptions{gap:16px}
+ .gateFoot{bottom:max(8.4%,env(safe-area-inset-bottom))}
+ .gateView .gatePhoto{object-fit:cover}
+ #gate.gateReal .gatePhoto,#gate:not(.gateReady).cleared .gatePhoto{object-fit:contain}
+}
+@media(max-height:670px){
+ .gateHeading{top:70px}
+ .gateFoot{bottom:4%}
+ #gateTitle{font-size:min(8vw,5.7svh);margin:.11em auto}
+ #windWords{font-size:15px}
+ .gateFoot{gap:7px}
+}
+@media(max-height:520px){
+ #gate.throughWind .gateStage{position:relative}
+ #gate.throughWind:after{display:none}
+ .gateHeading{top:59px}
+ #gateTitle{font-size:25px}
+ .gateHeading .loc,#gateLabel{display:none}
+}
+@media(prefers-reduced-motion:reduce){#gateModel{transition:none}}

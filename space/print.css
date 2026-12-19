@@ -1,0 +1,118 @@
+/* Use the real, flippable paper print throughout the dissolve. */
+html.printing {scroll-behavior:auto;overflow-anchor:none}
+.printing #photo{padding-right:var(--paper-margin,0)}
+.printing #living[open]{animation:none!important;opacity:var(--scene,1)!important;touch-action:none;cursor:pointer}
+.printing #living[open]::backdrop{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.printing #living[open] :is(.lvTop,.lvBottom,#lvLight){animation:none!important;opacity:var(--tools,1)!important;transition:none;pointer-events:none}
+.printing #living[open] *{pointer-events:none!important}
+.printing #bar,.printing #photo :is(.prose,#flip,.paperTip,#promise){visibility:hidden}
+.printing #photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#091421,#1b283d 56%,#101c26);opacity:var(--dusk,1)}
+.printing #print{transform:none;will-change:transform;outline:none}
+.printing #print .printInner,.printing #print .front{transition:none;transform:none}
+.printing #print:before,.printing #print .front:after,.printing #print .front>span{opacity:var(--edge,0)}
+.printing #print .front{
+ background:rgba(255,252,243,var(--edge,0));
+ box-shadow:0 9px 28px rgba(52,36,21,calc(.15 * var(--edge,0)));
+ border-color:rgba(80,65,36,calc(.086 * var(--edge,0)))
+}
+.printing #print img{
+ --soft:transparent,black var(--fade,0%),black calc(100% - var(--fade,0%)),transparent;
+ -webkit-mask-image:linear-gradient(var(--soft)),linear-gradient(to right,var(--soft));
+ -webkit-mask-composite:source-in;
+ mask-image:linear-gradient(var(--soft)),linear-gradient(to right,var(--soft));
+ mask-composite:intersect
+}
+#photo #guess p{margin-top:.8em}
+@keyframes albumInk{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes albumBar{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .arrived #bar,.arrived #flip{animation:albumBar .55s .1s ease both}
+ .arrived #photo .loc{animation:albumInk .55s .1s ease both}
+ .arrived #photo #guess p{animation:albumInk .65s .24s ease both}
+ .arrived #photo #guess h2{animation:albumInk .68s 1.1s ease both}
+ .arrived #print .paperTip{animation:albumBar .5s 1.3s ease both}
+}
+
+/* The note is a sibling, so the input never sits inside a button. */
+.printStack{container-type:inline-size;margin-bottom:clamp(32px,3.2vw,48px)}
+#print{margin-bottom:0;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#print img{-webkit-user-drag:none}
+#print[aria-pressed=true] .printInner{transform:rotateY(-180deg) rotate(-6deg)}
+#print .printInner{transition-duration:.74s}
+#print .back{
+ justify-content:flex-start;padding:6% 7.5%;gap:6%;
+ font:clamp(14px,5.1cqw,28px)/1.62 var(--ser);color:#382d21;
+ background:repeating-linear-gradient(#fffaf0 0,#fffaf0 calc(1.62em - 1px),#ded9ca 1.62em)
+}
+#print .record{display:flex;align-items:center;justify-content:space-between;width:100%;gap:.3em}
+#print .postal{font:600 clamp(11px,3.65cqw,18px)/1.8 var(--ser);letter-spacing:.08em;padding:0 .6em;transform:rotate(-3deg);border-color:#af4a39c9}
+#print .sign{font:clamp(11px,3.75cqw,19px)/1.5 var(--ser);align-self:center;color:#654f39;letter-spacing:.06em}
+#print .alumni{padding-left:1.2%;letter-spacing:.03em}
+#promise{
+ position:absolute;left:6%;bottom:5%;width:89%;height:42%;
+ display:flex;flex-direction:column;justify-content:center;gap:1cqw;padding:3% 6%;
+ background:linear-gradient(111deg,#f4e3b9,#fff2d5 17%,#f8e9c9 92%);
+ transform:rotate(-2.1deg);box-shadow:0 3px 8px #4b300f24,0 1px 1px #563a121c;
+ color:#53412c;font:clamp(13px,4.45cqw,22px)/1.55 var(--ser);letter-spacing:.02em
+}
+#promise:after{content:'';position:absolute;left:71%;top:-6%;width:23%;height:15%;background:#d7be87a3;transform:rotate(5deg);pointer-events:none}
+#promise .line{gap:.4em;margin:0;width:100%;border-bottom:1px solid #86552466}
+#promise .line svg{width:1.15em;height:1.15em;flex:none}
+#promise input{
+ min-width:0;height:clamp(40px,11.8cqw,60px);padding:0;line-height:1.3;
+ font-family:var(--ser);font-size:clamp(16px,5cqw,26px);color:#803522;
+ caret-color:#9f3825;outline:none
+}
+#promise input::placeholder{font:clamp(13px,4.15cqw,21px)/1.4 var(--ser);color:#76644d}
+#promise:focus-within .line{border-color:#a53323}
+#promise .reply,#promise .meetSeal,#promise.written:not(:focus-within) .invite{display:none}
+#promise.written:not(:focus-within) .reply{display:block}
+#promise.written:not(:focus-within) .line{width:78%;border-color:transparent;gap:0}
+#promise.written:not(:focus-within) .line svg{display:none}
+#promise.written:not(:focus-within) .meetSeal{
+ position:absolute;right:4.4%;top:24%;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ color:#a63424;border:1px solid;border-radius:50%;outline:1px solid #a63424a6;outline-offset:2px;
+ width:15.5cqw;aspect-ratio:1;font:600 4.35cqw/1.35 var(--ser);letter-spacing:.1em;
+ transform:rotate(10deg);opacity:.85;pointer-events:none
+}
+.meetSeal span{font-size:.81em;border-bottom:1px solid currentColor;padding-bottom:.06em;margin-bottom:.06em}
+/* Twelve CJK characters must fit to the left of the postmark. */
+#promise.written:not(:focus-within) input{font-size:clamp(12px,4.65cqw,26px);letter-spacing:0}
+@media(max-width:365px){
+ #photo .reveal p{font-size:clamp(14px,4.4vw,16px)}
+ #photo #guess h2{font-size:8vw}
+ #photo .spread{padding-top:78px}
+}
+#photo .reveal{display:grid}
+#photo .reveal>div{grid-area:1/1}
+#photo .reveal>div[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+#photo .paperTip{
+ position:absolute;right:-1px;bottom:-1px;width:10%;aspect-ratio:1;
+ background:linear-gradient(135deg,#ede1c6,#f5e8c9 36%,#cbb889 49%,#fcf8ed 51%);
+ clip-path:polygon(100% 0,100% 100%,0 100%);transform-origin:bottom right
+}
+@media(max-aspect-ratio:4/5),(max-width:760px){
+ #photo .spread{min-height:100svh;gap:clamp(18px,3svh,32px);padding:clamp(88px,13svh,115px) 0 clamp(44px,8svh,90px)}
+ #photo .photoWrap{width:min(94%,490px)}
+ #photo .printStack{margin-bottom:24px}
+ #photo #answer h2{font-size:clamp(30px,8.4vw,52px);margin:.25em 0}
+ #photo #flip{font-size:14px;min-height:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #promise.written:not(:focus-within) .meetSeal{animation:meetStamp .39s ease-out both}
+ @keyframes meetStamp{from{opacity:0;transform:rotate(16deg) scale(1.3)}60%{opacity:.9;transform:rotate(9deg) scale(.96)}}
+}
+
+.printStack.turning #promise{visibility:hidden;pointer-events:none}
+.printStack.turning .printInner{transition:none;will-change:transform}
+.printStack.turning .printInner::after,.printStack.turning .back::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:var(--paper-shade,0);background:linear-gradient(90deg,#492b0e,transparent);backface-visibility:hidden;transform:translateZ(.8px)}
+.printStack.turning .back::after{background:linear-gradient(270deg,#4e331a,transparent)}
+#print{cursor:grab}
+#print:active{cursor:grabbing}
+#flip{gap:8px}
+#flip .turnHint{font-size:12px;color:#776854}
+@media(prefers-reduced-motion:no-preference){
+ .printStack:not(.turning) #promise:not([hidden]){animation:leaveNote .51s ease both}
+ @keyframes leaveNote{from{opacity:0;transform:rotate(-4deg) translateY(10%)}}
+ #photo #answer:not([hidden]){animation:albumInk .55s ease both}
+}

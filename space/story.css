@@ -1,0 +1,76 @@
+/* One scroll surface. The real chapter, including the flippable print,
+   rises over the last frame. No second photo or synthetic scroll events. */
+.oneTake #opening{position:relative;height:540vh;height:540svh}
+.oneTake #start{position:sticky;top:0;min-height:0;height:100vh;height:100svh}
+.oneTake #photo{margin-top:-100vh;margin-top:-100svh}
+.oneTake:not(.printing) #photo.arriving{background:transparent}
+.oneTake #start.guiding:after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(ellipse at 40% 35%,#fcfaf3,transparent 70%),#f4f0e6;opacity:var(--paperIn,0)}
+body:has(#start.guiding.onPaper) #bar:not(.past){color:var(--ink);text-shadow:none}
+.oneTake #start.guiding #cine{transition:none}
+.oneTake #start.guiding.handling .film{visibility:hidden}
+.oneTake #start.guiding.handling #walk{transition:opacity .18s,visibility 0s .18s}
+.oneTake #start.guiding:not(.handling) #walk{transition:opacity .44s cubic-bezier(.33,0,.26,1),visibility 0s}
+.oneTake #start.guiding.joiningStory:not(.handling) #walk{transition-duration:.23s,0s}
+.oneTake #start.guiding:not(.handling) :is(.cover,.playbar){opacity:0;transition:opacity .18s ease,visibility 0s .18s}
+.oneTake #start.guiding:not(.handling) #flowLine{animation:enterWords .4s ease-out both}
+@keyframes enterWords{from{opacity:0}to{opacity:var(--details,1)}}
+@media(prefers-reduced-motion:reduce){.oneTake #start.guiding:not(.handling) #flowLine{animation:none}}
+.oneTake #start.guiding:not(.handling) .veil{opacity:0}
+@supports(height:100dvh){.oneTake #start{height:100dvh}}
+.oneTake:not(.printing) #photo.arriving :is(.prose,#flip){opacity:var(--wordsIn)}
+#walk,#flowOn{display:none}
+.oneTake #walk{display:block;position:absolute;inset:0;z-index:4;overflow:hidden;color:#fff9ed;background:#162335;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .32s,visibility 0s .32s}
+.oneTake #start.guiding:not(.handling) #walk{opacity:1;visibility:visible;transition-delay:0s}
+#start.guiding :is(.cover,.slip,.playbar,#movieStart){visibility:hidden;pointer-events:none}
+#start.guiding:not(.handling){cursor:auto}
+body:has(#start.guiding:not(.handling,.onPaper)) #bar:not(.past){color:#fff9ed;text-shadow:0 2px 10px #08152188}
+#walk canvas,#walk video,#walk:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#walk video{opacity:0;transition:opacity .14s}
+#walk.videoFrame video{opacity:1}
+#walk:after{content:"";background:linear-gradient(#0714259e,transparent 19%,transparent 58%,#0614263d 69%,#061120e8)}
+#flowLine{position:absolute;inset:0;z-index:1;opacity:var(--details,1)}
+.flowText{position:absolute;left:var(--margin);bottom:clamp(46px,9svh,130px);text-shadow:0 1px 14px #05172a}
+#flowPlace{font:14px/1.5 Body,sans-serif;letter-spacing:.16em;color:#ffe0a6;display:flex;align-items:center;gap:12px}
+#flowPlace:before{content:"";background:#f4cc8c;width:27px;height:1px}
+#flowPhrase{font:400 clamp(26px,2.65vw,54px)/1.4 var(--ser);letter-spacing:.03em;margin:10px 0 19px}
+#flowRow{display:flex;align-items:center;gap:20px}
+#flowRow button,#flowOn{color:inherit;pointer-events:auto;min-height:46px;letter-spacing:.05em;font:14px/1.45 Body,sans-serif}
+#flowAction,#flowOn{border-radius:30px;border:1px solid #ffeac985;padding:0 21px;background:#0c1c31a1;backdrop-filter:blur(9px);transition:background .4s,color .4s}
+#flowAction:after{content:'↗';font:17px Georgia}
+#flowRow #flowNext{color:#fff7e8;gap:9px;text-shadow:0 2px 10px #071427}
+#flowRow #flowNext:after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg)}
+#walk.settled #flowAction,#flowAction:hover,#flowOn:hover{background:#fff5de;color:#242019}
+.flowSpine{position:absolute;right:var(--bar);top:40%;width:1px;height:20%;background:#fff3}
+.flowSpine:before{content:'';display:block;height:var(--travel);background:#efb478}
+.flowSpine:after{content:'';display:block;width:5px;height:5px;border-radius:100%;background:#ffeac0;margin:-2px;box-shadow:0 0 10px #ffd49b}
+.oneTake #start.sectionOn #flowOn{display:flex;position:absolute;right:var(--bar);top:calc(76px + env(safe-area-inset-top));z-index:5;color:#fff3d8;padding:0 15px;min-height:44px}
+.oneTake #start.sectionOn #flowOn:hover{color:var(--ink)}
+.oneTake #cut .cutScale,.oneTake #start:has(#cut.flying) #flowOn{display:none}
+.oneTake #start.preparing #flowAction{opacity:.8}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .flowText{left:var(--bar);bottom:calc(6svh + env(safe-area-inset-bottom))}
+ #flowPhrase{font-size:clamp(20px,6vw,32px);margin:7px 0 14px}
+ #flowPlace{font-size:12px}
+ #flowRow{gap:16px}
+ #flowAction{padding-inline:16px}
+ #flowRow button{font-size:14px}
+ #walk:after{background:linear-gradient(#061320af,transparent 21%,transparent 56%,#05142763 69%,#091624f5)}
+}
+@media(max-height:590px){
+ .flowText{bottom:5svh}
+ #flowPhrase{font-size:21px;margin:4px 0 7px}
+ #flowPlace{font-size:11px}
+ .oneTake #start.sectionOn #flowOn{top:64px}
+}
+@media(prefers-reduced-motion:reduce){#walk,#walk *{transition:none!important}}
+
+/* Keep the last live canvas behind the incoming scroll frame, never the cover. */
+.oneTake #start.guiding.joiningStory:not(.handling) #cine{opacity:1}
+.oneTake #start.joiningStory:not(.handling) #walk:not(.videoFrame) video{transition:none}
+@media(max-width:360px){
+ #start .hook br{display:block}
+ #start .hook{line-height:1.52}
+}
+@media(prefers-reduced-motion:reduce){
+ .oneTake #start.guiding:not(.handling) #walk{transition:none}
+}

@@ -1,0 +1,42 @@
+/* Keep the height of the first print unchanged. Its lower margin opens
+   straight into the sky, and the pond canvas begins at the waterline. */
+:root{--shore-height:clamp(208px,min(54vw,42svh),490px)}
+#shore{
+ height:var(--shore-height);width:100%;pointer-events:none;
+ background:linear-gradient(#f4f0e6,#efd2ae 43%,#bd785c 67%,#112833);
+ scroll-margin-top:clamp(19px,4svh,34px)
+}
+#photo .spread{position:relative;z-index:1}
+#photo .toPond{
+ display:inline-flex;gap:9px;color:#8f3b28;border-bottom:1px solid #b26d4a64;
+ margin-top:1.1em;min-height:44px;font:15px/1.3 Body,sans-serif;letter-spacing:.04em
+}
+#photo .toPond svg{width:23px;height:23px}
+#pond{background:#091e28}
+#pond:focus{outline:none}
+#pond .pondText{pointer-events:none}
+#pond #another{position:relative;z-index:1}
+#pond .afterFish:has(#another:not([hidden])){background:none}
+@media(prefers-reduced-motion:reduce){#feed::after{animation:none}}
+#pond #feed{background:#061f27a8;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#pond .afterFish{bottom:13%;text-shadow:0 1px 6px #000,0 1px 15px #041a21}
+#pond .afterFish{isolation:isolate}
+#pond .afterFish:has(#another:not([hidden])):before{
+ content:"";position:absolute;inset:-28px 0;z-index:-1;
+ background:radial-gradient(ellipse closest-side,#031924dc,#04182383 68%,transparent);
+ pointer-events:none
+}
+@media(max-aspect-ratio:4/5),(max-width:760px){
+ #pond{
+  padding-top:clamp(145px,calc(var(--shore-height)*.71),26svh);
+  min-height:calc(100svh + var(--shore-height)*.43);
+  padding-bottom:clamp(305px,41svh,560px)
+ }
+ #pond #feed{top:67%}
+ #pond .afterFish{top:auto;bottom:5%}
+ #photo .toPond{margin-top:.7em;font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #pond .afterFish:has(#another:not([hidden])){animation:poolWord .72s ease both}
+ @keyframes poolWord{from{opacity:0}to{opacity:1}}
+}

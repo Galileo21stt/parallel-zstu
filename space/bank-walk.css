@@ -1,0 +1,82 @@
+/* A little room to read both sides. The incoming print is still the same
+   element measured by the original cinematic handoff. */
+@supports (overflow:clip) and (position:sticky){
+ .bankWalk #photo{overflow:clip}
+ .bankWalk #albumRun{position:relative;overflow-anchor:none}
+ .bankWalk #albumRun:after{content:"";display:block;height:86svh}
+ .bankWalk #photo .spread{position:sticky;top:var(--paperTop,0px)}
+ .bankWalk #photo .turnHint{font-size:0}
+ .bankWalk #photo .turnHint:after{content:"下滑也能翻面";font-size:12px}
+ .bankWalk .printStack.turning #print .printInner{transition:none}
+ .bankWalk #photo .printStack.turning #print:before{transform:rotate(5deg)}
+ .bankWalk #photo #print:before{transition:transform .45s}
+ .bankWalk #photo .spread:after{
+  content:"";position:absolute;top:calc(50% - 8svh);height:16svh;right:-3vw;width:1px;
+  background:linear-gradient(#ad4632 var(--inkLength,0%),#9a603942 var(--inkLength,0%));pointer-events:none
+ }
+ @media(min-width:761px) and (min-aspect-ratio:4/5) and (max-height:645px){
+  .bankWalk #photo .spread{padding:68px 0 16px;gap:4vw}
+  .bankWalk #photo .photoWrap{width:min(44vw,74svh);padding:0}
+  .bankWalk #photo .prose{font-size:clamp(14px,2.5svh,16px);line-height:1.55}
+  .bankWalk #photo .prose h2{font-size:clamp(24px,6svh,34px)}
+ }
+ @media(prefers-reduced-motion:reduce){
+  .bankWalk #albumRun:after{height:53svh}
+  .bankWalk #photo .printInner,.bankWalk #photo #print:before{transition:none}
+ }
+}
+/* Keep the fish visible between the last line and the two paths. */
+@supports (overflow:clip) and (position:sticky){
+ .bankWalk #poolRun{position:relative;background:#071923}
+ .bankWalk #poolRun:after{content:"";display:block;height:69svh}
+ .bankWalk #pond{position:sticky;top:var(--poolTop,0);overflow-anchor:none}
+ .bankWalk #pond #feed{
+  position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;pointer-events:auto;
+  min-height:46px;margin:0;padding:0 16px;font:14px Body,sans-serif;letter-spacing:.025em;
+  color:#ffe4b1;gap:7px;background:#061e2a80
+ }
+ .bankWalk #pond #feed:after{animation:none;box-shadow:none}
+ .bankWalk #pond #feed svg{width:17px}
+ .bankWalk #pond #toPlaza{background:#fff2d8;color:#342a24;text-shadow:none;min-height:46px;gap:9px}
+ .bankWalk #pond .poolPaths{gap:14px}
+ .bankWalk #pond .afterFish{right:6%;bottom:8%;width:47%}
+ .bankWalk #pond .afterFish:before{pointer-events:none}
+ .bankWalk #pond #asideText{display:block;line-height:1.65}
+ .bankWalk #pond:not(.handFed) #asideText{opacity:var(--bankNote,0)}
+ .bankWalk #pond .afterFish:has(#another:not([hidden])) #toPlaza{min-height:48px}
+ .bankWalk #pond:not(.handFed) .afterFish:before{
+  content:"";position:absolute;inset:-22px 0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse closest-side,#031924dc,#04182393 67%,transparent);
+  opacity:var(--bankNote,0)
+ }
+ @media(max-aspect-ratio:4/5),(max-width:760px){
+  .bankWalk #pond{padding-bottom:calc(var(--tail) + 264px)}
+  .bankWalk #pond .afterFish{right:auto;bottom:var(--tail);width:95%;left:50%}
+  .bankWalk #pond .poolPaths{gap:10px}
+  .bankWalk #pond .poolPaths #feed,.bankWalk #pond .poolPaths #toPlaza{font-size:14px;padding-inline:14px}
+  .bankWalk #pond .poolPaths #another{font-size:14px}
+ }
+ @media(max-width:350px){
+  .bankWalk #pond .poolPaths #feed,.bankWalk #pond .poolPaths #toPlaza{padding-inline:10px;gap:5px;font-size:13px}
+ }
+ @media(prefers-reduced-motion:reduce){.bankWalk #poolRun:after{height:0}}
+}
+
+@media(max-width:365px) and (max-height:640px){
+ .bankWalk #photo .spread{gap:14px;padding:75px 0 14px}
+ .bankWalk #photo .photoWrap{width:min(88%,42svh)}
+ .bankWalk #photo .printStack{margin-bottom:14px}
+ .bankWalk #photo .reveal p{margin-top:5px;line-height:1.65}
+ .bankWalk #photo #answer h2{font-size:27px}
+ .bankWalk #photo .toPond{margin-top:4px}
+ .bankWalk #pond{padding-top:118px;--tail:85px;padding-bottom:306px}
+ .bankWalk #pond .afterFish{bottom:36px}
+}
+
+.bankWalk #pond .afterFish:not(:has(:focus-visible)){opacity:var(--paths,1)}
+.bankWalk #pond .afterFish.pastWater:not(:has(:focus-visible)){visibility:hidden}
+.bankWalk #pond .afterFish:has(#another:not([hidden])){animation:none}
+.bankWalk #pond .afterFish:has(#another:not([hidden])) #asideText{animation:poolWord .48s ease both}
+@media(max-width:365px){
+ .bankWalk #promise .invite{font-size:clamp(11px,4.75cqw,13px);white-space:nowrap;letter-spacing:0}
+}

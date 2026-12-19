@@ -1,0 +1,95 @@
+#circle .circleIntro{justify-content:center;align-items:flex-end;gap:10vw;padding-bottom:clamp(40px,7vh,100px)}
+#yearWalk{position:relative;overflow-anchor:none;--pencil:#655b4e}
+#fiveYears{height:1px;position:absolute;top:0;left:0}
+#yearWalk.pinnedYears:after{display:block;content:'';height:270svh}
+#yearWalk.pinnedYears .yearStage{position:sticky;top:0}
+.yearStage{
+ position:relative;isolation:isolate;display:grid;align-content:center;row-gap:7svh;
+ min-height:100vh;min-height:100svh;padding:84px 0 48px 7vw;
+ overflow:hidden;background:var(--scene,#f4f0e6)
+}
+.yearHead,.yearNav{position:relative;z-index:1;width:min(30vw,530px)}
+.yearDate{display:flex;align-items:baseline;gap:1em;flex-wrap:wrap;row-gap:8px}
+#dateFace{font:normal clamp(58px,6.9vw,130px)/1 Georgia,serif;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.yearDate #when{font:15px/1.3 Body,sans-serif;color:var(--red);letter-spacing:.07em}
+#yearPhrase{font:clamp(22px,1.8vw,36px)/1.6 var(--ser);margin-top:22px;min-height:3.2em;text-wrap:balance}
+.yearScene{position:absolute;left:38.5%;right:1%;top:50%;transform:translateY(-50%);height:min(85svh,55vw)}
+#years,.yearOutline{position:absolute;inset:0;width:100%;height:100%}
+#years{mask-image:linear-gradient(transparent,#000 var(--edge,0%),#000 calc(100% - var(--edge,0%)),transparent);touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#years:active{cursor:grabbing}
+.yearOutline{color:var(--pencil);pointer-events:none;transform:rotate(var(--bearing,0deg))}
+.yearOutline path{transform:translateY(calc(-1 * var(--i) * var(--lift,0px)))}
+.yearOutline .track{stroke-dasharray:var(--draw,0) 1}
+.built .yearOutline{display:none}
+.hasPrint #years{cursor:pointer}
+#yearHint{font:14px/1.6 Body,sans-serif;color:var(--pencil);letter-spacing:.04em}
+#yearWalk .rail{padding:0 16px;margin:6px 0 0}
+#yearWalk #through{background-image:linear-gradient(to right,var(--red) var(--pct,0%),#92847375 var(--pct,0%))}
+#yearWalk #ticks{margin:-12px -8px 0}
+#yearWalk #ticks button{min-height:42px;color:var(--pencil);font-size:clamp(14px,1.26vw,20px)}
+#yearWalk #ticks .at{color:var(--red);font-weight:700}
+#yearWalk #joinPhoto{margin:26px 0 0;transition:box-shadow .4s}
+#yearWalk.evening{--pencil:#e5dcd0;--red:#ffd697}
+#yearWalk.evening .yearStage{background:var(--scene,#0b1520);color:#fff7e9}
+#yearWalk.evening #joinPhoto{color:#362715;background:#ffebc5;box-shadow:0 2px 30px #ffca731f}
+#yearWalk.evening #through{background-image:linear-gradient(to right,var(--red) var(--pct,0%),#f2d8b255 var(--pct,0%))}
+body:has(#yearWalk.evening) #bar.overYears{color:#fff2db;--red:#ffba81}
+body:has(#yearWalk.evening) #bar.overYears:before{background:linear-gradient(#0b1520 35%,transparent)}
+#dusk.pairVisit .nightFrame:after{content:'';position:absolute;inset:-1px 0 auto;height:14%;pointer-events:none;background:linear-gradient(#0b1520,transparent)}
+@media(max-width:975px) and (min-aspect-ratio:4/5){
+ .yearHead,.yearNav{width:36vw}
+ .yearScene{left:43%}
+ .yearStage{padding-left:5vw;row-gap:3vh}
+}
+@media(max-width:760px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ #circle .circleIntro{gap:1em;padding-bottom:40px}
+ .yearStage{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;padding:calc(66px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom))}
+ .yearHead,.yearNav{width:min(86vw,560px)}
+ #dateFace{font-size:clamp(44px,8.7svh,88px)}
+ .yearDate #when{font-size:14px}
+ #yearPhrase{font-size:clamp(17px,4.6vw,26px);min-height:1.55em;line-height:1.55;margin:8px 0 0}
+ .yearScene{position:relative;inset:auto;width:100%;height:min(97vw,49svh);transform:none;margin:0 auto}
+ #yearHint{text-align:center}
+ #yearWalk #joinPhoto{margin:clamp(10px,2.2svh,24px) auto 0;min-height:48px}
+ #yearWalk #ticks button{font-size:15px}
+}
+@media(max-height:690px) and (orientation:portrait){
+ .yearScene{height:41svh;margin:0}
+ .yearStage{padding:63px 0 12px}
+ #yearWalk .rail{margin-top:0}
+ #yearWalk #joinPhoto{min-height:44px;margin-top:4px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .yearStage{padding:58px 0 10px 4vw;row-gap:1vh}
+ .yearHead,.yearNav{width:40vw}
+ #dateFace{font-size:36px}
+ #yearPhrase{font-size:16px;margin:2px 0 0;min-height:0}
+ #yearHint{display:none}
+ #yearWalk #joinPhoto{margin-top:4px;min-height:42px}
+ .yearScene{left:45%}
+}
+@media(prefers-reduced-motion:reduce){.yearStage{transition:none}}
+#afterPhoto{position:absolute;top:0;left:0;height:1px}
+#yearWalk.pinnedYears #afterPhoto{top:270svh}
+#yearWalk.pinnedYears:after{height:442svh}
+#yearWalk.following .rail,#yearWalk.following .photoChoices,#yearWalk [hidden]{display:none}
+#yearWalk.following #years{cursor:pointer}
+#yearWalk.following .yearDate{min-height:clamp(58px,6.9vw,130px)}
+#yearWalk.following #dateFace{font-family:var(--ser);font-size:clamp(48px,5.9vw,104px)}
+#yearWalk .photoChoices,.routeButtons{display:flex;align-items:center;gap:1.35rem;margin:26px 0 0}
+#yearWalk .photoChoices #joinPhoto{margin:0}
+#flyUp,#returnPrint{font:15px var(--ser);color:#ffdda4;min-height:46px}
+#yearRoute{padding-top:6px}
+#routeRange{background-image:linear-gradient(to right,#ffd697 var(--pct),#f2d8b255 var(--pct))}
+.routeStops{display:flex;justify-content:space-between;font-size:14px;letter-spacing:.12em;color:#d6c5ad;height:42px;align-items:center;margin-top:-12px}
+.routeButtons .action{color:#362715;background:#ffebc5}
+@media(max-width:760px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ #yearWalk.following .yearDate{min-height:clamp(44px,8.7svh,88px);align-items:center}
+ #yearWalk.following #dateFace{font-size:clamp(38px,7.3svh,74px)}
+ #yearWalk .photoChoices,.routeButtons{justify-content:center;margin-top:clamp(10px,2.2svh,24px);gap:1rem}
+ #yearWalk .photoChoices #joinPhoto,.routeButtons .action{min-height:48px;padding-inline:18px}
+}
+@media(max-height:690px){
+ #yearWalk .photoChoices,.routeButtons{margin-top:4px;gap:12px}
+ #yearWalk .photoChoices #joinPhoto,.routeButtons .action{min-height:44px}
+}
