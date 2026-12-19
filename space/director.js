@@ -7,7 +7,7 @@ globalThis.bindCamera=function({hero,story,video,player,portrait,load,loadWindow
  let job,world,camera,renderer,silk,frame=0,serial=0,tracing=false,active=false,busy=false;
  let turn=0,vel=0,zoom=1,center=0,clock=0,motion=0,drag=null,coast=false,presented=-1,opening=0,queuedTap=false;
  let route,home,returning=false,fast=false;
- let table,thread,bookmark;
+ let table,thread,bookmark,section;
  let introduced=false;
  const idleNote=()=> '试着抽出六楼，去窗边坐一会儿。';
  hint.textContent=idleNote();
@@ -75,7 +75,7 @@ globalThis.bindCamera=function({hero,story,video,player,portrait,load,loadWindow
   const gl=stage.getContext('webgl2',opts)||stage.getContext('webgl',opts);
   renderer=gl?new THREE.WebGLRenderer({canvas:stage,context:gl,...opts}):paperView(stage);
   world.shadows(renderer);dims();
-  table=bindSection({hero,panel,section:librarySection(world,renderer,camera,thread),reduce,loadWindow,windowSeat,
+  table=bindSection({hero,panel,section:(section=librarySection(world,renderer,camera,thread)),reduce,loadWindow,windowSeat,
    speed:m=>{if(!renderer.isWebGLRenderer&&fast!==m){fast=m;dims()}},
    onReturn:()=>{
     const saved=bookmark;bookmark=null;
@@ -85,7 +85,9 @@ globalThis.bindCamera=function({hero,story,video,player,portrait,load,loadWindow
     }else{draw();next.focus({preventScroll:true})}
    }
   });
-  if(!busy&&hero.getBoundingClientRect().bottom>0){clock=video.currentTime;draw()}
+  if(!busy&&hero.getBoundingClientRect().bottom>0&&!story?.active){clock=player.time;draw()}
+  player.install(coverShot);
+  story?.refresh()
  }
  function preload(){
   if(!job)job=prepare().catch(e=>{job=null;throw e});
@@ -95,11 +97,46 @@ globalThis.bindCamera=function({hero,story,video,player,portrait,load,loadWindow
   function shown(now,meta){presented=meta.mediaTime;video.requestVideoFrameCallback(shown)}
   video.requestVideoFrameCallback(shown)
  }
- function warm(){
-  if(!reduce&&!navigator.connection?.saveData&&hero.getBoundingClientRect().bottom>0)preload().catch(()=>{})
+ // Borrow the same model and camera as the interactive cutaway. No synthetic
+ // clicks, scroll locks or controls are needed for the read-only scroll shot.
+ let previewing=false,contextLost=false,poor=false,slowFrames=0;
+ function endPreview(){
+  if(!previewing)return;
+  previewing=false;section.restore();
+  hero.classList.remove('scrollModel')
  }
+ function coverShot(seconds){
+  if(contextLost||!renderer||!table||active||busy||story?.active)return false;
+  endPreview();clock=seconds;turn=center=0;zoom=1;
+  try{draw();return true}catch{return false}
+ }
+ function preview(f){
+  if(f==null||f>72||f<1||poor||contextLost||active||busy||!table||!renderer?.isWebGLRenderer){
+   endPreview();return false
+  }
+  const start=performance.now();
+  try{
+   if(!previewing){
+    clock=2.82;turn=center=0;zoom=1;draw();section.remember();previewing=true
+   }
+   const S=FilmLens.smooth,az=FilmLens.pose(2.82,portrait).az;
+   const narrow=1-S(.52,.95,hero.clientWidth/hero.clientHeight),pull=S(44,72,f);
+   const model={enter:S(0,14,f),u:S(12,44,f),sel:f<44?-1:5,pull,
+    az:az+(.14-az)*S(0,44,f)-(.53+.71*narrow)*pull,
+    tilt:.82+.30*narrow*pull,zoom:1+.30*narrow*pull,seat:0};
+   section.render(model,hero.clientWidth,hero.clientHeight);
+   slowFrames=performance.now()-start>80?slowFrames+1:0;
+   if(slowFrames>=2)poor=true;
+   hero.classList.add('scrollModel');return true
+  }catch{
+   poor=true;endPreview();return false
+  }
+ }
+ function warm(){
+  if(hero.getBoundingClientRect().bottom>0)preload().catch(()=>player.install(false))
+ }
+ if(hero.getBoundingClientRect().bottom>0&&hero.getBoundingClientRect().top<=0)warm();
  video.addEventListener('playing',warm,{once:true});
- if(!video.paused)warm();
  function tick(now){
   frame=0;if(!active||table.active)return;
   const dt=clamp((now-motion)/1000,0,.08);motion=now;
@@ -178,7 +215,7 @@ globalThis.bindCamera=function({hero,story,video,player,portrait,load,loadWindow
   // cover partly off screen. Align only on a deliberate control activation.
   if((lead||tap)&&hero.getBoundingClientRect().top< -3)window.scrollTo({top:0,behavior:'instant'});
   const key=++serial;
-  home={held:player.held};
+  endPreview();home={held:player.held};
   busy=true;queuedTap=tap;player.pause();
   start.setAttribute('aria-busy','true');hero.classList.add('preparing');
   hint.textContent='正在打开图书馆…';
@@ -186,7 +223,7 @@ globalThis.bindCamera=function({hero,story,video,player,portrait,load,loadWindow
   try{
    await preload();if(key!==serial)return;
    if(hero.getBoundingClientRect().bottom<80||document.querySelector('dialog[open]')){resume();return}
-   clock=storyFrame!==null?2.82:clamp(presented>=0&&Math.abs(video.currentTime-presented)<.085?presented:Math.floor(video.currentTime*24)/24,0,last);
+   clock=storyFrame!==null?2.82:player.virtual?player.time:clamp(presented>=0&&Math.abs(video.currentTime-presented)<.085?presented:Math.floor(video.currentTime*24)/24,0,last);
    turn=0;center=0;zoom=1;vel=0;coast=false;
    draw();
    active=true;busy=false;panel.inert=false;
@@ -246,7 +283,7 @@ globalThis.bindCamera=function({hero,story,video,player,portrait,load,loadWindow
    if(active&&hitLibrary(e.clientX,e.clientY))unfold();
    else if(!active&&!busy&&!player.problem){
     const r=hero.getBoundingClientRect(),u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;
-    if(video.currentTime<4.25&&u>(portrait?.15:.44)&&u<(portrait?.88:.93)&&v>.12&&v<.6)begin(true)
+    if(player.time<4.25&&u>(portrait?.15:.44)&&u<(portrait?.88:.93)&&v>.12&&v<.6)begin(true)
    }
   }
   if(busy&&tracing&&!cancelled){
@@ -278,10 +315,10 @@ globalThis.bindCamera=function({hero,story,video,player,portrait,load,loadWindow
  };
  dial.oninput=()=>{if(!returning){cancelCue();route=null;coast=false;clock=+dial.value;turn=0;zoom=1;schedule()}};
  for(const b of panel.querySelectorAll('[data-frame]'))b.onclick=()=>{if(!returning)travel(+b.dataset.frame)};
- new ResizeObserver(()=>{if(renderer){dims();if(table?.active)table.resize();else if(active)schedule()}}).observe(hero);
+ new ResizeObserver(()=>{if(renderer){dims();if(table?.active)table.resize();else if(active)schedule();else story?.refresh()}}).observe(hero);
  new IntersectionObserver(entries=>{if(!entries[0].isIntersecting&&(busy||active))reset()}).observe(hero);
- stage.addEventListener('webglcontextlost',e=>{e.preventDefault();if(active||busy)fail()});
- stage.addEventListener('webglcontextrestored',()=>{start.textContent='提起屋顶';start.onclick=()=>begin(false,true);if(renderer)dims()});
- story?.connect({active:()=>active||busy,reset,take:f=>begin(true,false,f),picked:()=>table?.picked});
+ stage.addEventListener('webglcontextlost',e=>{e.preventDefault();contextLost=true;endPreview();story?.refresh();if(active||busy)fail()});
+ stage.addEventListener('webglcontextrestored',()=>{contextLost=false;story?.refresh();start.textContent='提起屋顶';start.onclick=()=>begin(false,true);if(renderer)dims()});
+ story?.connect({preview,warm,active:()=>active||busy,reset,take:f=>begin(true,false,f),picked:()=>table?.picked});
  return ()=>active||busy
 }

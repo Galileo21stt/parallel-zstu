@@ -74,3 +74,13 @@ body:has(#start.guiding:not(.handling,.onPaper)) #bar:not(.past){color:#fff9ed;t
 @media(prefers-reduced-motion:reduce){
  .oneTake #start.guiding:not(.handling) #walk{transition:none}
 }
+
+/* The cover runs beneath the text veil. The same 3D canvas can also take the
+   place of a scroll frame, while labels, links and hit targets stay put. */
+#start.coverModel:not(.guiding):not(.handling) #cine{z-index:-3;opacity:1}
+#start.coverModel:not(.guiding):not(.handling) .film{visibility:hidden}
+#start.guiding.scrollModel:not(.handling) #cine{opacity:1}
+#start.guiding.scrollModel:not(.handling) #walk{background:transparent}
+#start.guiding.scrollModel:not(.handling) #walk canvas,
+#start.guiding.scrollModel:not(.handling) #walk video{opacity:0;transition:none}
+#walk:not(.videoFrame) video{transition:none}

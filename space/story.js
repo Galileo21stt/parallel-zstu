@@ -6,7 +6,6 @@ window.bindStory=function({hero,player,video,slow}){
  const clip=$('flowFilm'),paper=$('flowStill'),ctx=paper.getContext('2d');
  if(!ctx||!CSS.supports('position','sticky'))return;
  const clamp=n=>Math.max(0,Math.min(1,n)),smooth=n=>clamp(n)**2*(3-2*clamp(n));
- const cuts=[8,37,66,92,120,145,167,200];
  const scenes=[
   [0,'下沙 · 图书馆','屋顶下，藏着十二层光。','提起屋顶'],
   [43,'六楼 · 阅览室','你常坐的，是哪一层？','抽出六楼'],
@@ -17,46 +16,84 @@ window.bindStory=function({hero,player,video,slow}){
   [187,'世纪广场 · 夜','后来，有人又站回这里。','翻开合影']
  ];
  const followFrames=CampusMotion.rail();
- let hooks,wide,atlas,cell=-1,goal=0,frame=0,prev=0,raf=0,scene=-1,idle=0,lag=0;
+ let hooks,wide,atlas,cell=-1,goal=0,frame=0,raf=0,scene=-1,idle=0;
  let visible=false,playing=false,lastY=scrollY,ready=false,scale=0;
+ // The scroll timeline never waits for a video play(), media permission or
+ // keyframe seek. Keep a bounded window of the original 201 model renderings.
+ const pages=new Map();
+ let serial=0,decoded=-1,last=-1,pending=-1,seeModel=false;
+ function refresh(){
+  if(visible&&!raf)raf=requestAnimationFrame(draw)
+ }
+ function requestPage(i){
+  if(i<0||i>13||pages.has(i))return;
+  const image=new Image(),id=serial;
+  pages.set(i,image);image.decoding='async';
+  image.onload=()=>{if(id===serial&&pages.get(i)===image)refresh()};
+  image.onerror=()=>{if(id===serial)pages.set(i,null)};
+  image.src='space/travel/'+(wide?'wide':'tall')+'-'+String(i).padStart(2,'0')+'.webp'
+ }
+ function windowAt(n){
+  const slot=Math.floor(n/15);
+  requestPage(slot);
+  const dir=goal<frame?-1:1;
+  requestPage(slot+dir);requestPage(slot-dir);
+  if(visible)requestPage(slot+dir*2);
+  for(const i of pages.keys())if(Math.abs(i-slot)>2)pages.delete(i)
+ }
  function loadFrames(){
   const landscape=hero.clientWidth/hero.clientHeight>=.93;
   if(wide===landscape)return;
-  wide=landscape;ready=false;cell=-1;
+  wide=landscape;ready=false;cell=decoded=last=pending=-1;serial++;pages.clear();
   walk.classList.remove('videoFrame');
   const base='space/story-'+(wide?'wide':'tall');
   const sheet=atlas=new Image();
-  sheet.onload=()=>{if(atlas===sheet){cell=-1;paper.width=sheet.width/4;paper.height=sheet.height/2;still()}};
-  sheet.src=base+'.webp';
-  if(!slow&&clip.canPlayType('video/mp4')){
-   clip.src=base+'.mp4';clip.load()
+  sheet.onload=()=>{if(atlas===sheet){refresh()}};
+  sheet.src=base+'.webp?v=64';
+  requestPage(Math.floor(goal/15));
+  if(clip.canPlayType('video/mp4')&&!navigator.connection?.saveData){
+   clip.muted=clip.defaultMuted=clip.playsInline=true;
+   clip.preload='metadata';clip.src=base+'.mp4';clip.load()
   }
  }
- function still(){
-  if(!atlas?.naturalWidth)return;
-  const n=cuts.reduce((a,v,i)=>Math.abs(frame-v)<Math.abs(frame-cuts[a])?i:a,0);
-  if(n===cell)return;
-  cell=n;
-  const w=paper.width,h=paper.height;
-  ctx.drawImage(atlas,n%4*w,(n>>2)*h,w,h,0,0,w,h)
+ function still(n){
+  const i=Math.floor(n/15),img=pages.get(i);
+  if(img?.complete&&img.naturalWidth){
+   if(last===n)return;
+   const w=img.naturalWidth/5,h=img.naturalHeight/3,k=n%15;
+   if(paper.width!==w||paper.height!==h){paper.width=w;paper.height=h}
+   ctx.drawImage(img,k%5*w,Math.floor(k/5)*h,w,h,0,0,w,h);last=n;cell=-1;
+  }else if(atlas?.naturalWidth){
+   // Only during first network paint. A missing sheet is never a prerequisite
+   // for the real cutaway or for full-resolution video seeks.
+   const k=Math.round(n/2);
+   if(k===cell||last===n)return;
+   cell=k;last=-1;const w=atlas.naturalWidth/11,h=atlas.naturalHeight/10;
+   if(paper.width!==w||paper.height!==h){paper.width=w;paper.height=h}
+   ctx.drawImage(atlas,k%11*w,Math.floor(k/11)*h,w,h,0,0,w,h)
+  }
  }
+ // Prefer full-resolution video when its *decoded* frame is current. During a
+ // slow seek keep painting the independent track, never an old video frame.
  function seek(){
-  if(!visible||!ready||slow)return;
-  const t=(Math.round(frame)+.25)/30;
-  const off=Math.abs(t-clip.currentTime);
-  if((clip.seeking||off>.18)&&!lag){
-   lag=setTimeout(()=>{lag=0;if((clip.seeking||Math.abs(clip.currentTime-frame/30)>.18)&&Math.abs(frame-goal)<.3)walk.classList.remove('videoFrame')},240)
+  if(!visible)return;
+  const n=Math.round(frame);
+  const sharp=ready&&!clip.seeking&&clip.readyState>=2&&decoded===n;
+  walk.classList.toggle('videoFrame',sharp&&!seeModel);
+  if(seeModel||!ready||clip.seeking||sharp||pending===n)return;
+  if(clip.readyState>=2&&Math.abs(clip.currentTime-(n+.25)/30)<.015){
+   decoded=n;walk.classList.add('videoFrame');return
   }
-  if(!clip.seeking&&off>.015){try{clip.currentTime=t}catch{ready=false}}
-  else if(!clip.seeking&&clip.readyState>=2)walk.classList.add('videoFrame')
+  try{pending=n;clip.currentTime=(n+.25)/30}catch{ready=false;pending=-1}
  }
  clip.onloadedmetadata=()=>{ready=true;seek()};
- clip.onloadeddata=clip.onseeked=seek;
- clip.onerror=()=>{ready=false;walk.classList.remove('videoFrame')};
+ clip.onloadeddata=()=>{if(!clip.seeking){decoded=Math.floor(clip.currentTime*30);seek()}};
+ clip.onseeked=()=>{pending=-1;decoded=Math.floor(clip.currentTime*30);seek()};
+ clip.onerror=()=>{ready=false;pending=decoded=-1;walk.classList.remove('videoFrame');refresh()};
  function draw(now){
   raf=0;if(!visible)return;
-  prev=now;
-  frame=slow?goal:followFrames(frame,goal,now,.18,74);
+
+  frame=slow?goal:followFrames(frame,goal,now,.18,120);
   if(Math.abs(goal-frame)<.24)frame=goal;else raf=requestAnimationFrame(draw);
   let n=scenes.length-1;while(n>0&&frame<scenes[n][0])n--;
   if(n!==scene){
@@ -71,17 +108,22 @@ window.bindStory=function({hero,player,video,slow}){
    if(action.textContent!==label)action.textContent=label
   }
   walk.style.setProperty('--travel',frame/2+'%');
-  still();seek()
+  const nFrame=Math.round(frame);
+  seeModel=!!hooks?.preview(frame);
+  if(!seeModel||frame>53)windowAt(nFrame);
+  if(!seeModel)still(nFrame);
+  seek()
  }
  function show(on){
   if(visible===on)return;
   visible=on;hero.classList.toggle('guiding',on);walk.inert=!on;
   if(on){
-   playing=!video.paused||(!video.ended&&!player.held);
-   // Keep the last decoded image under the cover until the scroll shot is ready.
-   if(ready&&!clip.seeking&&clip.readyState>=2&&Math.abs(clip.currentTime-goal/30)<.055)walk.classList.add('videoFrame');
-   player.pause();frame=goal;prev=0;
+   playing=!player.held;
+   player.pause();hooks?.warm();
+   if(clip.preload!=='auto'&&clip.getAttribute('src'))clip.preload='auto';
+   frame=slow||goal>115?goal:0;
   }else{
+   hooks?.preview(null);seeModel=false;
    clearTimeout(idle);walk.classList.remove('settled');
    if(playing&&scrollY<25&&!document.hidden&&!document.querySelector('dialog[open]')&&!hooks?.active())player.play()
   }
@@ -163,5 +205,5 @@ window.bindStory=function({hero,player,video,slow}){
  addEventListener('pageshow',sync);
  new MutationObserver(()=>{walk.inert=!visible||hero.classList.contains('handling')}).observe(hero,{attributes:true,attributeFilter:['class']});
  sync();
- return {connect(api){hooks=api},get active(){return visible}}
+ return {connect(api){hooks=api;if(visible)hooks.warm();refresh()},refresh,get active(){return visible}}
 };
